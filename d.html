@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gorav Zip Service - Dipes Mandal</title>
+    <style>
+        /* ===== RESET & BASE ===== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background: #f4f7fc;
+            color: #222;
+            line-height: 1.6;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            background: #ffffff;
+            border-radius: 16px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            padding: 40px 35px;
+        }
+
+        /* ===== HEADER ===== */
+        .header {
+            text-align: center;
+            border-bottom: 3px solid #e74c3c;
+            padding-bottom: 25px;
+            margin-bottom: 30px;
+        }
+
+        .header h1 {
+            font-size: 2.8rem;
+            color: #1a1a2e;
+            letter-spacing: 1px;
+        }
+
+        .header h1 span {
+            color: #e74c3c;
+        }
+
+        .header .owner {
+            font-size: 1.2rem;
+            color: #555;
+            margin-top: 5px;
+        }
+
+        .header .tagline {
+            font-size: 1rem;
+            color: #888;
+            font-style: italic;
+            margin-top: 8px;
+            letter-spacing: 2px;
+        }
+
+        /* ===== ABOUT ===== */
+        .section {
+            margin-bottom: 35px;
+        }
+
+        .section h2 {
+            font-size: 1.8rem;
+            color: #1a1a2e;
+            border-left: 5px solid #e74c3c;
+            padding-left: 15px;
+            margin-bottom: 18px;
+        }
+
+        .about-text {
+            font-size: 1.05rem;
+            color: #333;
+            text-align: justify;
+        }
+
+        /* ===== SERVICES ===== */
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 20px;
+        }
+
+        .service-card {
+            background: #f9fbfd;
+            padding: 20px 18px;
+            border-radius: 12px;
+            border: 1px solid #e0e7ef;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .service-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 8px 18px rgba(0,0,0,0.08);
+        }
+
+        .service-card h3 {
+            color: #e74c3c;
+            font-size: 1.2rem;
+            margin-bottom: 8px;
+        }
+
+        .service-card p {
+            color: #555;
+            font-size: 0.95rem;
+        }
+
+        /* ===== WHY CHOOSE ===== */
+        .why-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 15px;
+        }
+
+        .why-item {
+            background: #eef2f7;
+            padding: 12px 16px;
+            border-radius: 30px;
+            text-align: center;
+            font-weight: 500;
+            color: #1a1a2e;
+            font-size: 0.95rem;
+        }
+
+        .why-item::before {
+            content: "✅ ";
+            color: #27ae60;
+        }
+
+        /* ===== AREA / HOURS ===== */
+        .info-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 30px;
+            background: #f9fbfd;
+            padding: 20px 25px;
+            border-radius: 12px;
+            border: 1px solid #e0e7ef;
+        }
+
+        .info-col {
+            flex: 1 1 200px;
+        }
+
+        .info-col h3 {
+            color: #1a1a2e;
+            font-size: 1.1rem;
+            margin-bottom: 6px;
+        }
+
+        .info-col p {
+            color: #555;
+        }
+
+        /* ===== CONTACT ===== */
+        .contact-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 15px;
+            background: #1a1a2e;
+            color: #fff;
+            padding: 25px 20px;
+            border-radius: 12px;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 1rem;
+        }
+
+        .contact-item .icon {
+            font-size: 1.4rem;
+        }
+
+        .contact-item a {
+            color: #f1c40f;
+            text-decoration: none;
+        }
+
+        .contact-item a:hover {
+            text-decoration: underline;
+        }
+
+        /* ===== OWNER MESSAGE ===== */
+        .owner-message {
+            background: #fef9f0;
+            border-left: 6px solid #e74c3c;
+            padding: 20px 25px;
+            border-radius: 10px;
+            margin-top: 5px;
+        }
+
+        .owner-message p {
+            font-size: 1.1rem;
+            font-style: italic;
+            color: #2c3e50;
+        }
+
+        .owner-message .owner-name {
+            font-weight: 600;
+            font-style: normal;
+            margin-top: 10px;
+            color: #1a1a2e;
+        }
+
+        /* ===== FOOTER ===== */
+        .footer {
+            text-align: center;
+            margin-top: 30px;
+            padding-top: 20px;
+            border-top: 1px solid #dce1e8;
+            color: #777;
+            font-size: 0.9rem;
+        }
+
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 600px) {
+            .container { padding: 25px 18px; }
+            .header h1 { font-size: 2rem; }
+            .section h2 { font-size: 1.5rem; }
+            .contact-grid { grid-template-columns: 1fr; }
+            .info-row { flex-direction: column; gap: 15px; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+
+    <!-- HEADER -->
+    <div class="header">
+        <h1>GORAV <span>ZIP</span> SERVICE</h1>
+        <div class="owner">Owner: <strong>Dipes Mandal</strong></div>
+        <div class="tagline">⚡ Fast · Reliable · Trusted ⚡</div>
+    </div>
+
+    <!-- ABOUT -->
+    <div class="section">
+        <h2>About Us</h2>
+        <p class="about-text">
+            Gorav Zip Service is a premium delivery and courier service committed to providing fast, secure, and affordable logistics solutions. 
+            Led by experienced entrepreneur <strong>Dipes Mandal</strong>, we specialize in time-sensitive deliveries, parcel shipping, 
+            and customized transport services for businesses and individuals.
+        </p>
+    </div>
+
+    <!-- SERVICES -->
+    <div class="section">
+        <h2>Our Core Services</h2>
+        <div class="services-grid">
+            <div class="service-card">
+                <h3>🚚 Same-Day Express</h3>
+                <p>Within city limits – guaranteed delivery by end of day.</p>
+            </div>
+            <div class="service-card">
+                <h3>📦 Intercity Parcel</h3>
+                <p>Safe, tracked shipping across regions and states.</p>
+            </div>
+            <div class="service-card">
+                <h3>🏢 Bulk Logistics</h3>
+                <p>E-commerce & corporate bulk shipping solutions.</p>
+            </div>
+            <div class="service-card">
+                <h3>🚪 Door-to-Door</h3>
+                <p>Pickup & drop at your convenience – we handle it all.</p>
+            </div>
+            <div class="service-card">
+                <h3>📍 Real-Time Tracking</h3>
+                <p>Live status updates for every shipment.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- WHY CHOOSE -->
+    <div class="section">
+        <h2>Why Choose Gorav Zip?</h2>
+        <div class="why-grid">
+            <div class="why-item">On-Time Guarantee</div>
+            <div class="why-item">Affordable Rates</div>
+            <div class="why-item">Professional Staff</div>
+            <div class="why-item">Secure Handling</div>
+            <div class="why-item">24/7 Customer Support</div>
+        </div>
+    </div>
+
+    <!-- SERVICE AREA + HOURS -->
+    <div class="section">
+        <h2>Service Area & Hours</h2>
+        <div class="info-row">
+            <div class="info-col">
+                <h3>📍 Service Area</h3>
+                <p>City-wide coverage • Regional & intercity routes<br>Bulk routes available on request</p>
+            </div>
+            <div class="info-col">
+                <h3>🕒 Operating Hours</h3>
+                <p><strong>Mon–Sat:</strong> 8:00 AM – 8:00 PM<br>
+                <strong>Sunday:</strong> Closed (emergency on request)</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- CONTACT -->
+    <div class="section">
+        <h2>Contact Information</h2>
+        <div class="contact-grid">
+            <div class="contact-item">
+                <span class="icon">📞</span> <a href="tel:+919999999999">+91 99999 99999</a>
+            </div>
+            <div class="contact-item">
+                <span class="icon">📧</span> <a href="mailto:goravzip@email.com">goravzip@email.com</a>
+            </div>
+            <div class="contact-item">
+                <span class="icon">📍</span> 123, Main Road, City – 110001
+            </div>
+            <div class="contact-item">
+                <span class="icon">🌐</span> <a href="#">www.goravzip.com</a>
+            </div>
+            <div class="contact-item">
+                <span class="icon">📱</span> <a href="#">WhatsApp: +91 99999 99999</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- OWNER MESSAGE -->
+    <div class="section">
+        <h2>Message from the Owner</h2>
+        <div class="owner-message">
+            <p>“At Gorav Zip Service, we don’t just deliver packages – we deliver peace of mind. 
+            Whether it’s a small envelope or a large shipment, we treat every order with care and speed. 
+            Your trust is our biggest asset.”</p>
+            <div class="owner-name">— <strong>Dipes Mandal</strong>, Owner</div>
+        </div>
+    </div>
+
+    <!-- FOOTER -->
+    <div class="footer">
+        &copy; 2026 Gorav Zip Service | Managed by Dipes Mandal
+    </div>
+
+</div>
+
+</body>
+</html>
